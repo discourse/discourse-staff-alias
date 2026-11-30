@@ -5,3 +5,20 @@
 # https://translate.discourse.org/
 
 sv:
+  js:
+    composer:
+      composer_actions:
+        as_staff_alias:
+          reply:
+            label: "Svara med det gemensamma aliaset"
+            desc: "Svaret publiceras via det gemensamma aliaset"
+          edit:
+            label: "Redigera med det gemensamma aliaset"
+            desc: "Inlägget redigeras via det gemensamma aliaset"
+          create_topic:
+            label: "Skapa nytt ämne med det gemensamma aliaset"
+            desc: "Ämnet skapas via det gemensamma aliaset"
+    discourse_staff_alias:
+      poster_icon_title: "Publicerat via aliaset av @%{username}"
+      post_revision_icon_title: "Redigerat via aliaset av @%{username}"
+      aliased_user_deleted: "Borttagen användare"
