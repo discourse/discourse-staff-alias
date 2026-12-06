@@ -124,7 +124,8 @@ describe PostsController do
                reply_to_post_number: 1,
                as_staff_alias: true,
                whisper: "false",
-             }
+             },
+             as: :json
 
         expect(response.status).to eq(200)
         expect(response.parsed_body["aliased_username"]).to eq(moderator.username)
