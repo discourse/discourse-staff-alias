@@ -94,12 +94,13 @@ after_initialize do
   end
 
   add_model_callback(PostRevision, :validate) do
+    post = Post.with_deleted.find_by(id: self.post_id)
+
     if self.user_id == SiteSetting.get(:staff_alias_user_id)
-      if self.post.post_type == Post.types[:whisper]
+      if post.post_type == Post.types[:whisper]
         self.errors.add(:base, I18n.t("post_revisions.errors.cannot_edit_whisper_as_staff_alias"))
       end
-    elsif self.post.user_id == SiteSetting.get(:staff_alias_user_id) &&
-          User.human_user_id?(self.user_id)
+    elsif post.user_id == SiteSetting.get(:staff_alias_user_id) && User.human_user_id?(self.user_id)
       if !DiscourseStaffAlias.user_allowed?(self.user)
         self.errors.add(:base, I18n.t("post_revisions.errors.cannot_edit_aliased_post_as_staff"))
       else

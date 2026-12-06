@@ -41,6 +41,14 @@ describe PostRevisor do
           )
         }.to not_change { DiscourseStaffAlias::UsersPostsLink.count }
       end
+
+      it "changes the ownership of a deleted post" do
+        post.trash!
+
+        post_revisor.revise!(moderator, { user_id: moderator.id }, force_new_version: true)
+
+        expect(post.reload.user_id).to eq(moderator.id)
+      end
     end
   end
 end
