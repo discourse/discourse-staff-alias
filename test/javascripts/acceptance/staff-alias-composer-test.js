@@ -1,15 +1,11 @@
 import { click, fillIn, visit } from "@ember/test-helpers";
-import { skip, test } from "qunit";
+import { test } from "qunit";
 import { cloneJSON } from "discourse/lib/object";
 import User from "discourse/models/user";
 import topicFixtures from "discourse/tests/fixtures/topic";
 import { presentUserIds } from "discourse/tests/helpers/presence-pretender";
 import { acceptance } from "discourse/tests/helpers/qunit-helpers";
 
-const discoursePresenceInstalled = Object.keys(requirejs.entries).some((name) =>
-  name.includes("/discourse-presence/")
-);
-const testIfPresenceInstalled = discoursePresenceInstalled ? test : skip;
 let staffAliasCanCreatePost = true;
 
 function composerActionsDropdown() {
@@ -115,38 +111,35 @@ acceptance("Discourse Staff Alias", function (needs) {
     );
   });
 
-  testIfPresenceInstalled(
-    "uses whisper channel for presence",
-    async function (assert) {
-      const composerActions = composerActionsDropdown();
+  test("uses whisper channel for presence", async function (assert) {
+    const composerActions = composerActionsDropdown();
 
-      await visit("/t/internationalization-localization/280");
-      await click("#topic-footer-buttons .create");
+    await visit("/t/internationalization-localization/280");
+    await click("#topic-footer-buttons .create");
 
-      await fillIn(".d-editor-input", "this is the content of my reply");
+    await fillIn(".d-editor-input", "this is the content of my reply");
 
-      assert.deepEqual(presentUserIds("/discourse-presence/whisper/280"), []);
-      assert.deepEqual(presentUserIds("/discourse-presence/reply/280"), [
-        User.current().id,
-      ]);
+    assert.deepEqual(presentUserIds("/discourse-presence/whisper/280"), []);
+    assert.deepEqual(presentUserIds("/discourse-presence/reply/280"), [
+      User.current().id,
+    ]);
 
-      await composerActions.expand();
-      await composerActions.selectRowByValue("toggle_reply_as_staff_alias");
+    await composerActions.expand();
+    await composerActions.selectRowByValue("toggle_reply_as_staff_alias");
 
-      assert.deepEqual(presentUserIds("/discourse-presence/reply/280"), []);
-      assert.deepEqual(presentUserIds("/discourse-presence/whisper/280"), [
-        User.current().id,
-      ]);
+    assert.deepEqual(presentUserIds("/discourse-presence/reply/280"), []);
+    assert.deepEqual(presentUserIds("/discourse-presence/whisper/280"), [
+      User.current().id,
+    ]);
 
-      await composerActions.expand();
-      await composerActions.selectRowByValue("toggle_reply_as_staff_alias");
+    await composerActions.expand();
+    await composerActions.selectRowByValue("toggle_reply_as_staff_alias");
 
-      assert.deepEqual(presentUserIds("/discourse-presence/whisper/280"), []);
-      assert.deepEqual(presentUserIds("/discourse-presence/reply/280"), [
-        User.current().id,
-      ]);
-    }
-  );
+    assert.deepEqual(presentUserIds("/discourse-presence/whisper/280"), []);
+    assert.deepEqual(presentUserIds("/discourse-presence/reply/280"), [
+      User.current().id,
+    ]);
+  });
 
   test("editing post", async function (assert) {
     const composerActions = composerActionsDropdown();
