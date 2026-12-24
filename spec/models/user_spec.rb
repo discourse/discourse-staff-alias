@@ -41,15 +41,15 @@ describe User do
   end
 
   describe "#can_post_as_staff_alias" do
-    it "should return false when user is not allowed" do
+    it "returns false when user is not allowed" do
       expect(user.can_post_as_staff_alias).to eq(false)
     end
 
-    it "should return true when user belongs to the staff group by default" do
+    it "returns true when user belongs to the staff group by default" do
       expect(admin.can_post_as_staff_alias).to eq(true)
     end
 
-    it "should return true when user belongs to group that has been allowed" do
+    it "returns true when user belongs to group that has been allowed" do
       group.add(user)
       SiteSetting.set(:staff_alias_allowed_groups, "#{Group::AUTO_GROUPS[:staff]}|#{group.id}")
 

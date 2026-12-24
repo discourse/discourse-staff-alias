@@ -28,7 +28,7 @@ describe PostAlerter do
   after { PostActionNotifier.disable }
 
   describe "staff alias user like notification" do
-    it "should create a like notification for the aliased user" do
+    it "creates a like notification for the aliased user" do
       attrs = {
         notification_type: Notification.types[:liked],
         topic_id: post.topic_id,
