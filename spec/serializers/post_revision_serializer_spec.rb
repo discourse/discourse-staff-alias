@@ -51,7 +51,7 @@ describe PostRevisionSerializer do
   end
 
   describe "#is_staff_aliased" do
-    it "should be true if post revision is created by staff alias user" do
+    it "is true if post revision is created by staff alias user" do
       payload =
         PostRevisionSerializer.new(
           post_revision,
@@ -64,7 +64,7 @@ describe PostRevisionSerializer do
   end
 
   describe "#aliased_username" do
-    it "should not be included if staff_alias_enabled is false" do
+    it "is not included if staff_alias_enabled is false" do
       SiteSetting.set(:staff_alias_enabled, false)
 
       payload =
@@ -77,13 +77,13 @@ describe PostRevisionSerializer do
       expect(payload[:aliased_username]).to eq(nil)
     end
 
-    it "should not be included for a non-staff user" do
+    it "is not included for a non-staff user" do
       payload = PostRevisionSerializer.new(post_revision, scope: Guardian.new, root: false).as_json
 
       expect(payload[:aliased_username]).to eq(nil)
     end
 
-    it "should be included if post is created by staff alias user" do
+    it "is included if post is created by staff alias user" do
       payload =
         PostRevisionSerializer.new(
           post_revision,
@@ -94,7 +94,7 @@ describe PostRevisionSerializer do
       expect(payload[:aliased_username]).to eq(moderator.username)
     end
 
-    it "should be included if post is created by a normal user" do
+    it "is included if post is created by a normal user" do
       payload =
         PostRevisionSerializer.new(
           post2.post_revisions.last,

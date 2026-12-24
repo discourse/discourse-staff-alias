@@ -73,7 +73,7 @@ describe PostsController do
       expect(topic.reload.title).to eq(original_title)
     end
 
-    it "should revise topic title as staff alias user for a topic created by staff alias user" do
+    it "revises topic title as staff alias user for a topic created by staff alias user" do
       sign_in(user)
       SiteSetting.set(:staff_alias_allowed_groups, "#{Group::AUTO_GROUPS[:staff]}|#{group.id}")
 

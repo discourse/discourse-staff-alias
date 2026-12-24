@@ -23,7 +23,7 @@ describe PostSerializer do
   end
 
   describe "#is_staff_aliased" do
-    it "should be true if post is created by staff alias user" do
+    it "is true if post is created by staff alias user" do
       serializer = PostSerializer.new(post, scope: Guardian.new(moderator), root: false)
 
       payload = serializer.as_json
@@ -33,7 +33,7 @@ describe PostSerializer do
   end
 
   describe "#aliased_username" do
-    it "should not be included if staff_alias_enabled is false" do
+    it "is not included if staff_alias_enabled is false" do
       SiteSetting.set(:staff_alias_enabled, false)
 
       payload = PostSerializer.new(post, scope: Guardian.new(moderator), root: false).as_json
@@ -41,13 +41,13 @@ describe PostSerializer do
       expect(payload[:aliased_username]).to eq(nil)
     end
 
-    it "should not be included if post is not created by staff alias user" do
+    it "is not included if post is not created by staff alias user" do
       payload = PostSerializer.new(post2, scope: Guardian.new(moderator), root: false).as_json
 
       expect(payload[:aliased_username]).to eq(nil)
     end
 
-    it "should not be included for a non staff user" do
+    it "is not included for a non staff user" do
       serializer = PostSerializer.new(post, scope: Guardian.new, root: false)
 
       serializer.topic_view = TopicView.new(post.topic_id, moderator)
@@ -56,7 +56,7 @@ describe PostSerializer do
       expect(payload[:aliased_username]).to eq(nil)
     end
 
-    it "should be included if post is created by staff alias user with topic view" do
+    it "is included if post is created by staff alias user with topic view" do
       serializer = PostSerializer.new(post, scope: Guardian.new(moderator), root: false)
 
       serializer.topic_view = TopicView.new(post.topic_id, moderator)
@@ -65,7 +65,7 @@ describe PostSerializer do
       expect(payload[:aliased_username]).to eq(moderator.username)
     end
 
-    it "should be included if post is created by staff alias user without topic view" do
+    it "is included if post is created by staff alias user without topic view" do
       payload = PostSerializer.new(post, scope: Guardian.new(moderator), root: false).as_json
 
       expect(payload[:aliased_username]).to eq(moderator.username)

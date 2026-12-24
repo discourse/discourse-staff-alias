@@ -11,7 +11,7 @@ describe SiteSetting do
   end
 
   describe "site setting changed discourse event" do
-    it "should create the staff alias user if it has not been created" do
+    it "creates the staff alias user if it has not been created" do
       expect do SiteSetting.set(:staff_alias_username, "new_username") end.to change {
         User.count
       }.by(1)
@@ -23,7 +23,7 @@ describe SiteSetting do
       expect(user.trust_level).to eq(TrustLevel.levels[:leader])
     end
 
-    it "should update the username of the staff alias user" do
+    it "updates the username of the staff alias user" do
       expect do
         SiteSetting.set(:staff_alias_username, "new_username")
         SiteSetting.set(:staff_alias_username, "new_username2")
@@ -34,7 +34,7 @@ describe SiteSetting do
       expect(user.username).to eq("new_username2")
     end
 
-    it "should not allow an invalid username" do
+    it "does not allow an invalid username" do
       SiteSetting.set(:min_username_length, 2)
 
       expect do SiteSetting.set(:staff_alias_username, "a") end.to raise_error(
@@ -43,7 +43,7 @@ describe SiteSetting do
       )
     end
 
-    it "should not allow a username that has been taken" do
+    it "does not allow a username that has been taken" do
       expect do SiteSetting.set(:staff_alias_username, "system") end.to raise_error(
         Discourse::InvalidParameters,
         /#{I18n.t("login.not_available", suggestion: "system1")}/,
