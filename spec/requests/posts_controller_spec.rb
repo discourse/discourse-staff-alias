@@ -166,7 +166,7 @@ describe PostsController do
       SiteSetting.whispers_allowed_groups = Group::AUTO_GROUPS[:staff].to_s
       sign_in(moderator)
       alias_user = DiscourseStaffAlias.alias_user
-      post_1.update!(post_type: Post.types[:whisper])
+      post_1.update_column(:post_type, Post.types[:whisper])
 
       expect do
         put "/posts/#{post_1.id}.json",
